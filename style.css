@@ -1,0 +1,97 @@
+:root {
+    /* Light Mode Defaults */
+    --bg-color: #f4f7f6; /* Light gray background */
+    --container-bg: white;
+    --text-color: #333;
+    --border-color: #ccc;
+    --button-text: white;
+}
+
+body {
+    /* Use the variables */
+    background-color: var(--bg-color);
+    /* ... other body styles ... */
+}
+
+.container {
+    /* Use the variables */
+    background-color: var(--container-bg);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: var(--border-color);
+    /* ... other container styles ... */
+}
+
+#timer-display {
+    /* Use the variables */
+    color: var(--text-color);
+    /* ... other timer styles ... */
+}
+
+/* Dark Mode Overrides */
+body.dark-mode {
+    --bg-color: #1a1a2e; /* Deep blue/purple */
+    --container-bg: #272744; /* Darker blue/purple */
+    --text-color: #f0f0f0; /* Light text */
+    --border-color: #444;
+}
+
+body.dark-mode .container {
+    /* Darker box shadow for contrast */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.controls button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+#start-btn {
+    background-color: #4CAF50; /* Green */
+    color: white;
+}
+
+#pause-btn {
+    background-color: #f44336; /* Red */
+    color: white;
+}
+
+#reset-btn {
+    background-color: #ff9800; /* Orange */
+    color: white;
+}
+
+/* Basic styling for disabled button */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Styling for the new settings area */
+.settings {
+    margin-bottom: 20px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    display: flex; /* Use flexbox to align items */
+    justify-content: space-around; /* Space out the inputs */
+    align-items: center;
+}
+
+.settings label {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.settings input[type="number"] {
+    width: 60px;
+    padding: 5px;
+    margin-right: 15px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    text-align: center;
+}
