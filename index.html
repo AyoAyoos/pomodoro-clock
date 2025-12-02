@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pomodoro Timer</title>
+    <title>Pomodoro Shader Clock</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+    <canvas id="glcanvas"></canvas>
+
+  
+    
+    <div id="clock-container">
         <div class="settings">
             <label for="pomodoro-min">Work Minutes:</label>
             <input type="number" id="pomodoro-min" value="25" min="1" max="60">
@@ -16,18 +20,18 @@
             <label for="break-min">Break Minutes:</label>
             <input type="number" id="break-min" value="5" min="1" max="30">
         </div>
+        
         <div id="timer-display">25:00</div>
 
         <div class="controls">
             <button id="start-btn">Start</button>
             <button id="pause-btn" disabled>Pause</button>
             <button id="reset-btn">Reset</button>
-
-
-            <button id="mode-toggle-btn">Dark Mode</button>
-        </div>
+            
+            </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="shader.js"></script> 
+    <script src="app.js"></script> 
 </body>
 </html>

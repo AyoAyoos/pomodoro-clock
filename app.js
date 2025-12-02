@@ -1,23 +1,30 @@
 // --- State Variables ---
-// Time in seconds (25 minutes * 60 seconds)
 let totalSeconds = 0;
 let interval; // To store the setInterval reference
 let isPaused = true;
-let isWorking = true; // Tracks if it's Pomodoro time or break time
+let isWorking = true; // Tracks if it's Pomodoro time (true) or break time (false)
 
 // --- DOM Elements ---
 const timerDisplay = document.getElementById('timer-display');
 const startBtn = document.getElementById('start-btn');
 const pauseBtn = document.getElementById('pause-btn');
-// ... existing DOM Elements
 const resetBtn = document.getElementById('reset-btn');
 
-// NEW: Dark mode button
-const modeToggleBtn = document.getElementById('mode-toggle-btn');
+// Elements for the custom time inputs
 const pomodoroMinInput = document.getElementById('pomodoro-min');
 const breakMinInput = document.getElementById('break-min');
 
-// --- Helper Function ---
+// --- Helper Functions to Get Time from Inputs ---
+function getPomodoroTimeSeconds() {
+    // Read value from the input and convert to an integer (minutes * 60)
+    return parseInt(pomodoroMinInput.value) * 60; 
+}
+
+function getBreakTimeSeconds() {
+    return parseInt(breakMinInput.value) * 60;
+}
+
+// --- Helper Function to Format Time ---
 function formatTime(seconds) {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;
@@ -35,11 +42,11 @@ function updateTimer() {
         isWorking = !isWorking;
         
         if (isWorking) {
-            // *** MODIFIED: Get time from input field ***
+            // Start new Pomodoro (get time from input)
             totalSeconds = getPomodoroTimeSeconds();
             alert("Time for a new Pomodoro session!");
         } else {
-            // *** MODIFIED: Get time from input field ***
+            // Start short break (get time from input)
             totalSeconds = getBreakTimeSeconds();
             alert("Take a short break!");
         }
@@ -58,6 +65,7 @@ function updateTimer() {
 
 // --- Button Handlers ---
 function updateButtons() {
+    // Disable Start if not paused, disable Pause if paused
     startBtn.disabled = !isPaused || totalSeconds === 0;
     pauseBtn.disabled = isPaused;
 }
@@ -79,46 +87,27 @@ function pauseTimer() {
 }
 
 function resetTimer() {
+    // Stop the timer, clear its reference, and reset state
     clearInterval(interval);
     interval = null;
     isPaused = true;
-    isWorking = true; // Always reset to Pomodoro session
+    isWorking = true; // Always reset to the Pomodoro work session
 
-    // *** MODIFIED: Get time from input field ***
+    // Get the time from the input fields
     totalSeconds = getPomodoroTimeSeconds(); 
 
+    // Update the display and button states
     timerDisplay.textContent = formatTime(totalSeconds);
     updateButtons();
 }
 
 
-function getPomodoroTimeSeconds() {
-    // Read value from the input and convert to an integer
-    return parseInt(pomodoroMinInput.value) * 60; 
-}
-
-function getBreakTimeSeconds() {
-    return parseInt(breakMinInput.value) * 60;
-}
-
-function toggleDarkMode() {
-    // Toggles the 'dark-mode' class on the body element
-    document.body.classList.toggle('dark-mode');
-    
-    // Update button text based on the current state
-    if (document.body.classList.contains('dark-mode')) {
-        modeToggleBtn.textContent = 'Light Mode';
-    } else {
-        modeToggleBtn.textContent = 'Dark Mode';
-    }
-}
 // --- Event Listeners ---
-// --- Event Listeners -
 startBtn.addEventListener('click', startTimer);
 pauseBtn.addEventListener('click', pauseTimer);
 resetBtn.addEventListener('click', resetTimer);
-modeToggleBtn.addEventListener('click', toggleDarkMode);
-// *** MODIFIED: Call resetTimer() instead of the old setup ***
-// Initial setup: Reads the default 25 from the input and displays it.
+
+
+// --- Initial Setup ---
+// This single call ensures the time and buttons are set correctly when the page loads.
 resetTimer();
-// Initial setup
